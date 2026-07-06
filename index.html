@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+    <title>Item Display</title>
+
+    <script src="item-list.js"></script>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f5f5f5;
+        }
+
+        .main-container{
+            width:600px;
+            margin:40px auto;
+            background:white;
+            padding:25px;
+            border-radius:8px;
+            box-shadow:0 0 8px rgba(0,0,0,0.15);
+        }
+
+        h2{
+            margin-top:0;
+        }
+
+        select{
+            width:200px;
+            padding:8px;
+            font-size:16px;
+        }
+
+        .prop-row{
+            display:grid;
+            grid-template-columns:200px 1fr;
+            margin:12px 0;
+        }
+
+        .prop-name{
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <h2>Item Display</h2>
+
+    <select id="item-list"></select>
+
+    <hr>
+
+    <div class="prop-row">
+        <div class="prop-name">ID</div>
+        <div id="item-id"></div>
+    </div>
+
+    <div class="prop-row">
+        <div class="prop-name">Name</div>
+        <div id="item-name"></div>
+    </div>
+
+    <div class="prop-row">
+        <div class="prop-name">Category</div>
+        <div id="item-category"></div>
+    </div>
+
+    <div class="prop-row">
+        <div class="prop-name">Inventory Amt.</div>
+        <div id="item-inventory"></div>
+    </div>
+
+    <div class="prop-row">
+        <div class="prop-name">List price</div>
+        <div id="item-price"></div>
+    </div>
+
+</div>
+
+<script>
+
+const select = document.getElementById("item-list");
+
+const emptyOption = document.createElement("option");
+emptyOption.value = "";
+emptyOption.textContent = "";
+select.appendChild(emptyOption);
+
+
+items.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    select.appendChild(option);
+});
+
+
+select.selectedIndex = 0;
+
+
+function clearData(){
+    document.getElementById("item-id").textContent = "";
+    document.getElementById("item-name").textContent = "";
+    document.getElementById("item-category").textContent = "";
+    document.getElementById("item-inventory").textContent = "";
+    document.getElementById("item-price").textContent = "";
+}
+
+clearData();
+
+
+select.addEventListener("change", function(){
+
+    if(this.value === ""){
+        clearData();
+        return;
+    }
+
+    const item = items.find(i => i.id == this.value);
+
+    document.getElementById("item-id").textContent = item.id;
+    document.getElementById("item-name").textContent = item.name;
+    document.getElementById("item-category").textContent = item.category;
+    document.getElementById("item-inventory").textContent = item.inventory;
+    document.getElementById("item-price").textContent = item.price;
+
+});
+
+</script>
+
+</body>
+</html>
